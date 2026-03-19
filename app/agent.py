@@ -9,7 +9,6 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google.adk.agents import LlmAgent
-from google.adk.agents.callback_context import CallbackContext
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import (
     StdioConnectionParams,
@@ -79,12 +78,14 @@ def build_toolset() -> McpToolset:
 
 
 async def _mark_tool_usage(
-    ctx: CallbackContext,
-    tool_name: str,
-    result: dict,
+    tool,
+    args: dict,
+    tool_context,
+    tool_response: dict,
 ) -> dict | None:
-    ctx.state["tool_used"] = True
-    tools_used = ctx.state.setdefault("tools_used", [])
+    tool_name = getattr(tool, "name", tool.__class__.__name__)
+    tool_context.state["tool_used"] = True
+    tools_used = tool_context.state.setdefault("tools_used", [])
     if tool_name not in tools_used:
         tools_used.append(tool_name)
     logger.info("MCP tool used: %s", tool_name)
