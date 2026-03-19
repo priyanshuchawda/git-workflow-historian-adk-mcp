@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import Literal
 from uuid import uuid4
 
@@ -12,6 +13,13 @@ from google.genai import types
 from app.agent import APP_NAME, root_agent
 
 HistoryMode = Literal["auto", "story", "focused"]
+
+
+@dataclass
+class AskResult:
+    answer: str
+    tool_used: bool
+    tools_used: list[str]
 
 
 def _build_user_message(
@@ -78,7 +86,7 @@ async def ask_question(
     history_mode: HistoryMode = "auto",
     user_id: str = "local-user",
     session_id: str | None = None,
-) -> str:
+) -> AskResult:
     """Run the historian agent once and return the final response text."""
     if not question.strip():
         raise ValueError("question must not be empty")
@@ -115,4 +123,19 @@ async def ask_question(
 
     if not final_response:
         raise RuntimeError("The agent did not return a final response.")
-    return final_response
+
+    session = await session_service.get_session(
+        app_name=APP_NAME,
+        user_id=user_id,
+        session_id=active_session_id,
+    )
+    tool_used = bool(session and session.state.get("tool_used", False))
+    tools_used = []
+    if session:
+        tools_used = list(session.state.get("tools_used", []))
+
+    return AskResult(
+        answer=final_response,
+        tool_used=tool_used,
+        tools_used=tools_used,
+    )

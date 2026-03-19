@@ -1,1 +1,1 @@
-"""FastAPI service layer for Git Workflow Historian."""
+"""FastAPI service layer for AI Engineering Memory Layer (MCP-powered)."""

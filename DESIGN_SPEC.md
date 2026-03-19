@@ -1,7 +1,7 @@
 # DESIGN_SPEC.md
 
 ## Overview
-Git Workflow Historian is a minimal AI reasoning system that reconstructs developer
+AI Engineering Memory Layer (MCP-powered) is a minimal AI reasoning system that reconstructs developer
 intent from Git history rather than answering from the current codebase alone.
 The system has three strict layers: an ADK agent for reasoning, a custom FastMCP
 server for Git and code lookup tools, and a local or mounted Git repository as

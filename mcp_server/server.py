@@ -1,4 +1,4 @@
-"""FastMCP entrypoint for Git Workflow Historian tools."""
+"""FastMCP entrypoint for AI Engineering Memory Layer (MCP-powered) tools."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from mcp_server.git_tools import locate_symbol as locate_symbol_impl
 load_dotenv()
 
 app = FastMCP(
-    "Git Workflow Historian MCP",
+    "AI Engineering Memory Layer MCP",
     instructions=(
         "Expose repository history and current-code lookup tools. "
         "Return data only. Do not interpret the history."
@@ -135,7 +135,9 @@ async def find_related_changes(
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run the Git Workflow Historian MCP server.")
+    parser = argparse.ArgumentParser(
+        description="Run the AI Engineering Memory Layer MCP server."
+    )
     parser.add_argument(
         "--transport",
         choices=["stdio", "streamable-http"],

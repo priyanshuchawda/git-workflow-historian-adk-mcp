@@ -1,4 +1,4 @@
-# Git Workflow Historian Plan
+# AI Engineering Memory Layer Plan
 
 ## Goal
 Build a minimal production-ready system that uses:
