@@ -97,8 +97,8 @@ def build_sample_repo() -> None:
 
 def build_evalset() -> None:
     evalset = {
-        "eval_set_id": "git_workflow_historian_core",
-        "name": "Git Workflow Historian core flows",
+        "eval_set_id": "ai_engineering_memory_layer_core",
+        "name": "AI Engineering Memory Layer core flows",
         "description": "Core evals for recent history, symbol intent, and keyword evolution.",
         "eval_cases": [
             {

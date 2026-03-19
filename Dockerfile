@@ -11,6 +11,7 @@ RUN pip install --no-cache-dir uv
 RUN useradd --create-home appuser
 
 COPY --chown=appuser:appuser pyproject.toml uv.lock README.md ./
+COPY --chown=appuser:appuser .git ./.git
 COPY --chown=appuser:appuser app ./app
 COPY --chown=appuser:appuser mcp_server ./mcp_server
 COPY --chown=appuser:appuser service ./service
@@ -22,6 +23,7 @@ USER appuser
 RUN uv sync --frozen --no-dev
 
 ENV PATH="/app/.venv/bin:${PATH}" \
+    GIT_WORKFLOW_REPO_PATH=/app \
     PORT=8080
 
 EXPOSE 8080

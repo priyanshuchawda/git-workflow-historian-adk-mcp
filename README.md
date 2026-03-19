@@ -1,12 +1,14 @@
-# Git Workflow Historian
+# AI Engineering Memory Layer (MCP-powered)
 
-Git Workflow Historian is an ADK-based reasoning system that explains developer
-intent from Git history instead of relying only on the current codebase.
+AI Engineering Memory Layer (MCP-powered) is an ADK-based reasoning system that
+explains developer intent from Git history instead of relying only on the
+current codebase.
 
 It has three layers:
 - `app/`: ADK reasoning layer
 - `mcp_server/`: FastMCP Git and code lookup tools
 - `service/`: FastAPI `POST /ask` entrypoint
+ - `agents/`: ADK Web UI discovery wrappers
 
 ## Features
 - Recent-history summaries via `get_project_evolution`
@@ -22,6 +24,7 @@ It has three layers:
 ```text
 .
 ├── app/
+├── agents/
 ├── mcp_server/
 ├── service/
 ├── tests/
@@ -83,7 +86,7 @@ Send a request:
 curl -X POST http://127.0.0.1:8080/ask \
   -H "Content-Type: application/json" \
   -d '{
-    "question": "What changed recently?",
+    "query": "What changed recently?",
     "repo_path": "/absolute/path/to/repo"
   }'
 ```
@@ -108,6 +111,20 @@ curl -X POST http://127.0.0.1:8080/ask \
     "history_mode": "story"
   }'
 ```
+
+## ADK Web UI (local)
+Start the ADK developer UI with only the historian agent visible:
+```bash
+uv run adk web agents --host 127.0.0.1 --port 8000
+```
+
+Open the UI:
+```text
+http://127.0.0.1:8000/dev-ui/
+```
+
+Select `ai_engineering_memory_layer` from the agent list. If port 8000 is busy, pick
+another port, for example `--port 8001`.
 
 ## Run tests
 ```bash

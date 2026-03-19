@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from pathlib import Path
 
 from dotenv import load_dotenv
 from google.adk.agents import LlmAgent
+from google.adk.agents.callback_context import CallbackContext
 from google.adk.tools.mcp_tool import McpToolset
 from google.adk.tools.mcp_tool.mcp_session_manager import (
     StdioConnectionParams,
@@ -36,7 +38,7 @@ Do not dump raw git logs. Always synthesize insights."""
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(PROJECT_ROOT / ".env")
 
-APP_NAME = "app"
+APP_NAME = "ai_engineering_memory_layer"
 DEFAULT_MODEL = os.getenv("GWH_MODEL", "gemini-3.1-flash-lite-preview")
 DEFAULT_TOOL_NAMES = [
     "get_repo_story",
@@ -45,6 +47,8 @@ DEFAULT_TOOL_NAMES = [
     "deep_blame",
     "find_related_changes",
 ]
+
+logger = logging.getLogger(__name__)
 
 
 def build_connection_params():
@@ -74,13 +78,27 @@ def build_toolset() -> McpToolset:
     )
 
 
+async def _mark_tool_usage(
+    ctx: CallbackContext,
+    tool_name: str,
+    result: dict,
+) -> dict | None:
+    ctx.state["tool_used"] = True
+    tools_used = ctx.state.setdefault("tools_used", [])
+    if tool_name not in tools_used:
+        tools_used.append(tool_name)
+    logger.info("MCP tool used: %s", tool_name)
+    return None
+
+
 def build_root_agent() -> LlmAgent:
     return LlmAgent(
-        name="codebase_historian",
+        name="ai_engineering_memory_layer",
         model=DEFAULT_MODEL,
         description="Reconstructs why a codebase changed using git history and code lookup tools.",
         instruction=SYSTEM_PROMPT,
         tools=[build_toolset()],
+        after_tool_callback=_mark_tool_usage,
     )
 
 

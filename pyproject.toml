@@ -1,7 +1,7 @@
 [project]
 name = "git-workflow-historian"
 version = "0.1.0"
-description = "ADK + MCP system for reconstructing developer intent from Git history."
+description = "MCP-powered AI Engineering Memory Layer for reconstructing developer intent from Git history."
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

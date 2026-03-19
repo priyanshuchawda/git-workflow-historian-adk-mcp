@@ -1,1 +1,1 @@
-"""FastMCP server package for Git Workflow Historian."""
+"""FastMCP server package for AI Engineering Memory Layer (MCP-powered)."""
